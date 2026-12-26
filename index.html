@@ -58,7 +58,7 @@ body.dark .bubble{background:rgba(255,255,255,.12)}
 .setGrid input{width:110px;text-align:right;border-color:#7dd3fc}
 label.check{display:flex;gap:8px;align-items:center;font-weight:800;padding:8px 0}
 label.check input{width:22px;height:22px;min-height:22px}
-#celebration{position:fixed;inset:0;z-index:80;overflow:hidden;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px}
+#celebration{position:fixed;inset:0;z-index:80;overflow:hidden;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:10px 16px}
 .confetti{position:absolute;top:-4vh;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{0%{transform:translate(0,-4vh) rotate(0);opacity:1}85%{opacity:1}100%{transform:translate(var(--drift),108vh) rotate(var(--spin));opacity:0}}
 .sunburst{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(250,204,21,.20) 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:spin 14s linear infinite}
@@ -66,9 +66,9 @@ label.check input{width:22px;height:22px;min-height:22px}
 .firework{position:absolute;width:10px;height:10px;border-radius:50%;animation:burst 1.6s ease-out forwards}
 @keyframes burst{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--fx),var(--fy)) scale(.2);opacity:0}}
 .starRain{position:absolute;top:-4vh;animation:fall linear forwards}
-.winTitle{position:relative;font-size:min(15vw,64px);font-weight:900;color:#ec4899;text-shadow:0 0 18px rgba(250,204,21,.95),0 4px 0 rgba(219,39,119,.55);animation:winZoom .55s cubic-bezier(.2,1.6,.4,1) both;margin:4px 0}
+.winTitle{position:relative;font-size:min(10vw,44px);font-weight:900;color:#ec4899;text-shadow:0 0 18px rgba(250,204,21,.95),0 4px 0 rgba(219,39,119,.55);animation:winZoom .55s cubic-bezier(.2,1.6,.4,1) both;margin:4px 0}
 @keyframes winZoom{0%{transform:scale(.3) rotate(-6deg);opacity:0}60%{transform:scale(1.15) rotate(2deg);opacity:1}100%{transform:scale(1);opacity:1}}
-.trophy{display:inline-block;animation:dance .55s ease-in-out infinite alternate;font-size:min(16vw,72px);position:relative}
+.trophy{display:inline-block;animation:dance .55s ease-in-out infinite alternate;font-size:min(11vw,48px);position:relative}
 @keyframes dance{from{transform:rotate(-10deg) scale(1)}to{transform:rotate(10deg) scale(1.22)}}
 .popScore{color:#db2777;font-weight:900;animation:floatUp 1.6s ease-out both}
 @keyframes floatUp{0%{transform:translateY(8px) scale(.7);opacity:0}25%{opacity:1;transform:translateY(0) scale(1.15)}100%{transform:translateY(-22px);opacity:0}}
@@ -80,7 +80,7 @@ details.card summary{font-weight:900;cursor:pointer;min-height:36px;display:flex
 @media(max-width:520px){.featList{columns:1}}
 .progress{height:12px;background:rgba(0,0,0,.10);border-radius:999px;overflow:hidden}
 .progress>div{height:100%;background:linear-gradient(90deg,#f472b6,#facc15);transition:width .4s}
-#deviceBar{position:sticky;top:8px;z-index:55;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:rgba(255,255,255,.94);border:2px solid #f9a8d4;border-radius:999px;padding:7px 12px;margin-bottom:10px;box-shadow:0 4px 14px rgba(219,39,119,.16);font-weight:900;font-size:14px}
+#deviceBar{position:static;display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;background:rgba(255,255,255,.72);border:1px solid #f9a8d4;border-radius:16px;padding:6px 9px;margin:8px 0;font-weight:800;font-size:12px}
 body.dark #deviceBar{background:rgba(30,27,75,.94);color:#fff;border-color:rgba(255,255,255,.35)}
 #deviceBar .devId{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:1px;color:#db2777}
 body.dark #deviceBar .devId{color:#f9a8d4}
@@ -90,7 +90,38 @@ body.dark #deviceBar .devId{color:#f9a8d4}
 #setupModal label{display:block;text-align:left;font-weight:900;margin:12px 0 4px}
 #setupModal input[type=text],#setupModal input[type=password]{width:100%}
 #setupMsg{font-weight:900;min-height:24px;margin:10px 0 0;color:#db2777}
+body:not(.reviewReady) #adminBtn{display:none!important}
+#adminBtn{position:static!important;box-shadow:none!important;outline:none!important}
+#candBox,#deckWrap{display:none!important}
+body.hintCandidates #candBox{display:flex!important}
+body.hintCandidates #deckWrap{display:block!important}
+.inlineFold{display:inline-block;vertical-align:top}
+.inlineFold>summary{cursor:pointer;font-weight:900;min-height:40px;display:flex;align-items:center;padding:6px 10px}
+.reviewToast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:88;background:#1e293b;color:#fff;border-radius:20px;padding:12px 16px;font-weight:900;box-shadow:0 14px 36px rgba(0,0,0,.35);max-width:min(92vw,560px);text-align:center}
+.reviewToast .row{justify-content:center;margin-top:8px}
+.atlasGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.atlasCell{border-radius:14px;padding:8px 4px;text-align:center;background:rgba(0,0,0,.05);font-weight:900;min-height:64px}
+.atlasCell small{display:block;font-size:11px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.atlasCell.got{background:#fce7f3;color:#9d174d}
+body.dark .atlasCell{background:rgba(255,255,255,.10)}body.dark .atlasCell.got{background:rgba(236,72,153,.28);color:#fff}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 審査反映パック */
+#candBox,#deckWrap{display:none!important}
+body.hintCandidates #candBox{display:flex!important}
+body.hintCandidates #deckWrap{display:block!important}
+body:not(.reviewReady) #adminBtn{display:none!important}
+#reviewSettings #deviceBar{position:static!important;margin:8px 0}
+#reviewSettings #adminBtn{position:static!important;margin:8px 0;box-shadow:none}
+.reviewToast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:95;max-width:min(92vw,560px);background:#3b1030;color:#fff;border:2px solid #ffd1e8;border-radius:18px;padding:12px 16px;font-weight:900;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.reviewToast .row{justify-content:center;margin-top:8px}
+.atlasGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.atlasCell{border:2px solid #ffd1e8;border-radius:14px;padding:8px 4px;text-align:center;font-weight:900;background:#fff7fb;color:#8a7a84;min-height:72px;overflow-wrap:anywhere}
+.atlasCell.got{background:#ffe4f1;color:#7a123f}
+.atlasCell small{display:block;font-size:10px;line-height:1.35;margin-top:3px;font-weight:700}
+#onlineCard input{min-width:0;max-width:100%}
+#onlineCard .row>*{min-width:0}
+@media(max-width:520px){.atlasGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.atlasCell{font-size:14px;min-height:64px;padding:6px 2px}}
 </style>
 </head>
 <body>
@@ -107,7 +138,7 @@ body.dark #deviceBar .devId{color:#f9a8d4}
 <button type="button" class="chip" id="soundBtn" aria-label="音のオンオフ">🔊</button>
 </div>
 
-<p class="card small" style="margin-top:10px">🌐 これは<b>公開用バージョン</b>だよ。最初に<b>名前とパスワード</b>を決めてね（それが君のアカウントだよ）。コインや記録は<b>Supabaseクラウドに自動保存</b>されて、別の端末でも同じ名前＋パスワードで続きが遊べるよ☁️ 画面の上の<b>デバイスID</b>はこの端末だけの番号で、いつも表示されるよ🆔 全国ランキングと部屋コードのオンライン対戦もあるよ🌐</p>
+<p class="card small" style="margin-top:10px">登録なしですぐ遊べるよ。勝ったら、名前を決めて記録を保存できるよ。パスワードは、ほかで使っているものを入れないでね。</p>
 
 <section class="card" id="menuCard" aria-label="モード選択">
 <h2>🎮 モードを選んでね</h2>
@@ -364,7 +395,8 @@ function isRealWord(word){
   }catch(e){}
   return false;
 }
-function unknownWordMessage(label){return "❌「"+label+"」は存在しない言葉だよ。辞書にある本物の言葉を入れてね（ライフは減らないよ）。本当にある言葉なら管理者パネルで辞書に追加できるよ📖";}
+function latinInputMessage(raw){return /[A-Za-z]/.test(String(raw||""))?"英字じゃなくて、日本語で入れてね（例：ねこ／猫）":null;}
+function unknownWordMessage(label){return "❌「"+label+"」は辞書にない言葉だよ（ライフは減らないよ）。本当にある言葉なら、下の「追加希望」にメモしてね📩";}
 function titleFor(){const s=settings();if(P.achievementsUnlocked||P.wins>=s.titleWinsTop||P.bestChain>=s.titleChainTop)return"しりとり大魔王👑";if(P.wins>=10||P.bestChain>=30)return"しりとりマスター";if(P.streak>=5)return"連勝ハンター";if(P.wins>=5||P.bestChain>=20)return"言葉の達人";if(P.wins>=1||P.bestChain>=10)return"しりとり上手";return"しりとり初心者";}
 function bisqrt(n){n=BI(n);if(n<2n)return n<0n?0n:n;let x=10n**BigInt(Math.ceil(n.toString().length/2));let y=(x+n/x)/2n;while(y<x){x=y;y=(x+n/x)/2n;}return x;}
 function level(){return bisqrt(BI(P.xp)/100n)+1n;}
@@ -440,6 +472,7 @@ function submitWord(){
   if(aiThinking){setMessage("AIが考え中だよ…ちょっと待ってね💭");return;}
   const raw=$("wordInput").value.trim();
   if(!raw){setMessage("言葉を入れてね（漢字でもOK！例：猫）");return;}
+  const latin=latinInputMessage(raw);if(latin){setMessage(latin);return;}
   const r=toReading(raw);
   if(r.unknown){setMessage("「"+r.unknown+"」の読み方が分からなかった…ひらがなで入れてみてね");return;}
   const word=r.kana;
@@ -562,15 +595,16 @@ function startTimer(){
 function celebrate(points,score,chainLen){
   const root=$("celebrationRoot");const colors=["#f472b6","#facc15","#38bdf8","#4ade80","#a78bfa","#fb923c","#f87171"];
   let html='<div id="celebration" role="status" aria-label="勝利！コイン'+points+'獲得"><div class="sunburst"></div>';
-  for(let i=0;i<160;i++){const size=6+Math.random()*8;html+='<span class="confetti" style="left:'+(Math.random()*100)+'%;width:'+size+'px;height:'+(Math.random()<0.4?size:size*0.45)+'px;background:'+colors[i%colors.length]+';border-radius:'+(Math.random()<0.4?"50%":"2px")+';animation-delay:'+(Math.random()*2.2)+'s;animation-duration:'+(2.6+Math.random()*2.6)+'s;--drift:'+((Math.random()-0.5)*180)+'px;--spin:'+(360+Math.random()*720)+'deg"></span>';}
+  for(let i=0;i<90;i++){const size=6+Math.random()*8;html+='<span class="confetti" style="left:'+(Math.random()*100)+'%;width:'+size+'px;height:'+(Math.random()<0.4?size:size*0.45)+'px;background:'+colors[i%colors.length]+';border-radius:'+(Math.random()<0.4?"50%":"2px")+';animation-delay:'+(Math.random()*2.2)+'s;animation-duration:'+(2.6+Math.random()*2.6)+'s;--drift:'+((Math.random()-0.5)*180)+'px;--spin:'+(360+Math.random()*720)+'deg"></span>';}
   const bursts=[[18,22,0.1],[82,18,0.45],[50,12,0.8],[28,62,1.25],[74,58,1.6],[50,38,2.05],[12,40,2.5],[88,42,2.9]];
   bursts.forEach((b,bi)=>{for(let i=0;i<22;i++){const a=i/22*Math.PI*2,d=70+Math.random()*90;html+='<span class="firework" style="left:'+b[0]+'%;top:'+b[1]+'%;background:'+colors[(bi+i)%colors.length]+';animation-delay:'+(b[2]+Math.random()*0.08)+'s;--fx:'+(Math.cos(a)*d)+'px;--fy:'+(Math.sin(a)*d+36)+'px"></span>';}});
   const glyphs=["⭐","✨","💖","🌟","🎈"];
   for(let i=0;i<42;i++)html+='<span class="starRain" style="left:'+(Math.random()*100)+'%;font-size:'+(16+Math.random()*22)+'px;animation-delay:'+(Math.random()*2.6)+'s;animation-duration:'+(2.6+Math.random()*2.2)+'s">'+glyphs[i%glyphs.length]+'</span>';
-  html+='<div style="position:relative"><div>🎉<span class="trophy">🏆</span>🎉</div><p class="winTitle">勝ったー！！</p><p style="font-size:24px;font-weight:900;color:#a855f7;position:relative">✨ やったね！すごい！ ✨</p><p class="pill" style="font-size:24px;color:#f59e0b">🪙 +<span id="countUp">0</span>コイン</p><br><p class="pill">スコア '+fmt(score)+'点・'+chainLen+'語チェーン</p></div></div>';
+  const lastWord=G&&G.chain&&G.chain.length?G.chain[G.chain.length-1].word:"";
+  html+='<div style="position:relative;background:rgba(255,255,255,.88);border-radius:24px;padding:10px 18px;box-shadow:0 12px 32px rgba(219,39,119,.22)"><div>🎉<span class="trophy">🏆</span>🎉</div><p class="winTitle">勝ったー！！</p>'+(lastWord?'<p class="pill" style="font-size:19px;color:#9d174d">最後の言葉「'+esc(lastWord)+'」</p><br>':"")+'<p class="pill" style="font-size:21px;color:#f59e0b">🪙 +<span id="countUp">0</span>コイン</p> <p class="pill">スコア '+fmt(score)+'点・'+chainLen+'語</p></div></div>';
   root.innerHTML=html;
   let tick=0;const t=setInterval(()=>{tick++;const p=Math.min(1,tick/40);const el=$("countUp");if(el)el.textContent=fmt(p>=1?points:BI(points)*BigInt(Math.round((1-Math.pow(1-p,3))*1000))/1000n);if(p>=1)clearInterval(t);},30);
-  setTimeout(()=>{root.innerHTML="";},8000);
+  setTimeout(()=>{root.innerHTML="";},4200);
 }
 
 function achievements(){
@@ -620,10 +654,12 @@ function renderGame(){
     $("gameStatus").innerHTML=html;
     $("wordInput").placeholder=G.required+"から始まる言葉（漢字OK！例：猫）";
     $("itemRow").innerHTML=
-      '<button type="button" class="chip" id="hintBtn">💡ヒント（'+fmt(G.hints)+'）</button>'+
+      '<button type="button" class="chip on" id="hintBtn">💡ヒント（'+fmt(G.hints)+'）</button>'+
+      '<details class="inlineFold"><summary>🧰 アイテム</summary><span class="row">'+
       '<button type="button" class="chip" id="itemHintBtn" '+(P.hintItems<=0?"disabled":"")+'>ヒントアイテム×'+fmt(P.hintItems)+'</button>'+
       '<button type="button" class="chip" id="itemLifeBtn" '+(P.lifeItems<=0?"disabled":"")+'>ライフアイテム×'+fmt(P.lifeItems)+'</button>'+
       '<button type="button" class="chip" id="itemTimeBtn" '+(P.timeItems<=0||!G.timerSecs?"disabled":"")+'>時間+10×'+fmt(P.timeItems)+'</button>'+
+      '</span></details>'+
       '<button type="button" class="chip" id="resignBtn">'+(G.mode==="solitaire"||G.mode==="endless"?"終了する":"降参")+'</button>';
     $("hintBtn").onclick=useHint;
     $("itemHintBtn").onclick=()=>useItem("hint");
@@ -653,7 +689,7 @@ function render(){
   $("strengthRow").innerHTML=STRENGTHS.map(st=>'<button type="button" class="chip'+(strength===st.v?" on":"")+'" data-str="'+st.v+'" aria-pressed="'+(strength===st.v)+'">'+st.label+'</button>').join("");
   document.querySelectorAll("[data-str]").forEach(b=>b.onclick=()=>{strength=Number(b.dataset.str);render();});
   $("looseCheck").checked=loose;
-  $("ruleLine").textContent="ルール：「ん」で終わると負け／同じ言葉はダメ／漢字・カタカナ・ひらがなOK（例：猫→ねこ）／存在しない言葉はエラーになるよ！ライフ"+s.startLives+"・ヒント"+s.startHints+"からスタート。"+s.comboRewardEvery+"コンボでごほうび🎁／10語ごとにフィーバータイム（次のスコア2倍）🔥";
+  $("ruleLine").textContent="「ん」で終わると負け。同じ言葉はダメ。漢字・カタカナOK（例：猫→ねこ）。";
   renderGame();
   renderFun();renderShop();renderRecords();
   $("featList").innerHTML=FEATURES.map(f=>"<li>"+esc(f)+"</li>").join("");
@@ -1275,7 +1311,7 @@ function buildSettings(){
   '<p style="font-weight:900;margin:12px 0 6px">🎪 イベントプリセット</p><div class="row" id="xEvents"></div>'+
   '<div class="row" style="margin-top:12px"><button type="button" class="chip" id="xCoinDouble"></button>'+
   '<button type="button" class="chip" id="xSpectateBtn">👀 観戦スタート（AI vs AI）</button></div>'+
-  '<p class="small">アイテム（語尾チェンジ・パス返し・虫食い・ダブルチャンス等）はゲーム中に使えるよ。各アイテム1ゲーム1回まで。オンライン対戦は対戦タブの一番上から部屋コードで遊べるよ🌐 全国ランキングはクラウド同期カードで見られるよ🏆</p>';
+  '<p class="small">慣れた人向けの細かいルールだよ。ふだんはそのままでOK。</p>';
   const sync=()=>{
     if(X.theme&&!THEMES[X.theme])X.theme="";
     $("xFormat").value=X.format;$("xPersonality").value=X.personality;$("xTheme").value=X.theme;$("xExact").value=X.exactLen;
@@ -1505,21 +1541,21 @@ function renderExtGame(){
   if(e.spectate){
     html+='<div class="row">'+["👏","🔥","😂","😱","🎉","💖","がんばれ！","すごい！"].map(s=>'<button type="button" class="chip" data-spectate-stamp="'+esc(s)+'">'+esc(s)+'</button>').join("")+'</div>';
   }else{
-    html+='<p style="font-weight:900;margin:8px 0 6px">🎴 言葉デッキ（クリックでその言葉を言う）</p><div class="row">'+
-     (e.deck.length?e.deck.map(w=>'<button type="button" class="chip" data-deck="'+esc(w)+'">🎴'+esc(w)+'（'+w.length+'文字）</button>').join(""):'<span class="small">出せるカードがないよ…自由な言葉でOKだよ（アイテムも使えるよ）</span>')+
-     '<button type="button" class="chip" id="xDeckRefresh">🔄引き直す</button></div>';
-    html+='<p style="font-weight:900;margin:10px 0 6px">🧰 拡張アイテム（各1ゲーム1回）</p><div class="row">'+
+    html+='<div id="deckWrap"><p style="font-weight:900;margin:8px 0 6px">💡 ヒント候補（タップで入力）</p><div class="row">'+
+     (e.deck.length?e.deck.map(w=>'<button type="button" class="chip" data-deck="'+esc(w)+'">🎴'+esc(w)+'（'+w.length+'文字）</button>').join(""):'<span class="small">候補がないよ…別の言葉を考えてみてね</span>')+
+     '<button type="button" class="chip" id="xDeckRefresh">🔄候補を変える</button></div></div>';
+    html+='<details class="x-det"><summary>🧰 拡張アイテム（各1ゲーム1回）</summary><div class="row" style="margin-top:8px">'+
      Object.keys(ITEMS).map(k=>{
        const dis=e.usedItems[k]||(X.items[k]||0)<=0||(k==="timeStop"&&!G.timerSecs);
        return '<button type="button" class="chip" data-xitem="'+k+'" '+(dis?"disabled":"")+'>'+ITEMS[k].label+'×'+fmt(X.items[k]||0)+'</button>';
-     }).join("")+'</div>';
+     }).join("")+'</div></details>';
     if(letterPickOpen){
       html+='<p style="font-weight:900;margin:10px 0 6px">🔤 次の文字を選んでね</p><div class="row">'+
        "あかさたなはまやらわいきしちにひみりうくすつぬふむゆるえけせてねへめれおこそとのほもよろ".split("").map(c=>'<button type="button" class="chip" data-letter="'+c+'">'+c+'</button>').join("")+'</div>';
     }
-    html+='<div class="row" style="margin-top:10px"><button type="button" class="chip" id="xVoiceBtn">🎤 音声入力</button>'+
+    html+='<details class="x-det"><summary>🎤 音声・判定の記録</summary><div class="row" style="margin-top:8px"><button type="button" class="chip" id="xVoiceBtn">🎤 音声入力</button>'+
      '<button type="button" class="chip" id="xObjectionBtn" '+(lastRejected?"":"disabled")+'>⚖️ 判定に異議あり！</button>'+
-     (lastRejected?'<span class="small">「'+esc(lastRejected.word)+'」：'+esc(lastRejected.reason)+'</span>':"")+'</div>';
+     (lastRejected?'<span class="small">「'+esc(lastRejected.word)+'」：'+esc(lastRejected.reason)+'</span>':"")+'</div></details>';
   }
   /* 言葉の汽車 */
   const train=document.getElementById("xTrain");
@@ -1687,6 +1723,7 @@ submitWord=function(){
   if(aiThinking){setMessage("AIが考え中だよ…ちょっと待ってね💭");return;}
   const raw=$("wordInput").value.trim();
   if(!raw){setMessage("言葉を入れてね（漢字でもOK！例：猫）");return;}
+  const latin=latinInputMessage(raw);if(latin){setMessage(latin);return;}
   const r=toReading(raw);
   if(r.unknown){lastRejected={word:raw,reason:"読み方が分からない"};setMessage("「"+r.unknown+"」の読み方が分からなかった…ひらがなで入れてみてね（異議ありボタンで記録できるよ）");renderGame();return;}
   const word=r.kana;
@@ -1805,8 +1842,8 @@ submitWord=function(){
     G.required=reqAfter(word);rollExact();drawDeck();
     setMessage("「"+label+"」いいね！+"+fmt(gained)+"点 🪙+"+fmt(coins)+"。つぎは「"+G.required+"」から"+bonusNote);render();return;
   }
-  if(P.killerWords.includes(word)){
-    e.surrender=true;cutin("💥 キラーワード炸裂！","AIが降参したよ🏳️");
+  if(P.killerWords.includes(word)&&!e.killerUsed){
+    e.killerUsed=true;e.surrender=true;cutin("💥 キラーワード炸裂！","1試合に1回だけの必殺だよ🏳️");
     finishGame("win","キラーワード炸裂💥 Muse「う…言葉が出てこない！あなたの勝ち！🎉」");return;
   }
   render();
@@ -1834,13 +1871,23 @@ function aiPick(req,used,playerCat,role){
     if(X.personality==="scholar")sc+=c.word.length*7+(rarityOf(c.word)!=="⚪ふつう"?25:0);
     if(X.personality==="mimic"&&playerCat&&c.category===playerCat)sc+=50;
     if(X.personality==="random")sc+=Math.random()*80;
-    if(eff>=3)sc+=-nextCount*3+c.word.length*2;
-    else sc+=nextCount-c.word.length*2;
+    const tail=endKana(c.word);
+    if(eff>=4){
+      sc+=-nextCount*4+c.word.length*2;
+      if(tail==="ぬ"||tail==="る")sc+=nextCount<=10?90:45;
+      if(nextCount<=3)sc+=35;
+    }else if(eff===3){
+      sc+=-nextCount*3.4+c.word.length*2;
+      if(tail==="ぬ"||tail==="る")sc+=nextCount<=12?65:30;
+    }else if(eff===2){
+      sc+=-nextCount*0.7+c.word.length*0.8;
+      if(tail==="る")sc+=10;
+    }else sc+=nextCount-c.word.length*2;
     return{c,sc,nextCount};
   }).sort((a,b)=>b.sc-a.sc);
   const alive=scored.filter(x=>x.nextCount>0);
   const cand=alive.length?alive:scored;
-  const topN=eff>=4?1:eff===3?3:5;
+  const topN=eff>=4?1:eff===3?2:eff===2?3:5;
   const chosen=cand[Math.floor(Math.random()*Math.min(topN,cand.length))];
   X.aiLog.unshift({date:todayKey(),personality:X.personality,word:chosen.c.word,role:role||"ai",next:chosen.nextCount});
   saveX();
@@ -1851,7 +1898,7 @@ function aiStuckChance(){
   let eff=(G.mode==="hard"||G.mode==="boss")?4:G.strength;
   if(X.autoHandicap){if(P.streak>=3)eff=Math.min(4,eff+1);if(X.loseStreak>=2)eff=Math.max(1,eff-1);}
   const n=G.chain.length;const weak=s.aiWeakness/100;
-  let stuck=(eff===1?Math.min(0.55,0.02+n*0.03):eff===2?Math.min(0.35,0.01+n*0.016):eff===3?(n>14?0.04:0):0)*weak;
+  let stuck=(eff===1?Math.min(0.55,0.02+n*0.03):eff===2?Math.min(0.16,0.004+n*0.007):eff===3?(n>22?0.015:0):0)*weak;
   if(X.personality==="gentle")stuck+=0.08;
   if(X.personality==="ru")stuck-=0.04;
   if(e.sabotage)stuck+=0.25;
@@ -1879,7 +1926,7 @@ function aiTurn(playerWord,playerCat,bonusNote){
     const isCoop=X.format==="coopboss"||X.format==="raid";
     const pool=poolFor(req,used,{aiNgEnd:e.aiNgEnd,maxLen:e.sabotage?4:0});
     const stuck=aiStuckChance();
-    const nChance=isCoop?0:Math.min(0.9,((G.strength===1?Math.min(0.13,G.chain.length*0.012):G.strength===2?Math.min(0.06,G.chain.length*0.006):G.strength===3?0.01:0)*(s.aiWeakness/100)));
+    const nChance=isCoop?0:Math.min(0.9,((G.strength===1?Math.min(0.13,G.chain.length*0.012):G.strength===2?Math.min(0.025,G.chain.length*0.0025):G.strength===3?0.003:0)*(s.aiWeakness/100)));
     const roll=Math.random();
     e.sabotage=false;e.timeAttack=false;const hadNg=e.aiNgEnd;e.aiNgEnd="";
     if(pool.length===0||roll<stuck){
@@ -2188,7 +2235,7 @@ FEATURES.push(
 "テーマクエスト","コンボ演出＆コンボ音程","必殺カットイン","音声入力","読み上げ","カスタム辞書","リプレイ保存・ハイライト・共有",
 "逆転アイテム","おじゃまアイテム","ミラーアイテム","んバリア","ログインスタンプ","コインダブル挑戦","管理者エクスポート／インポート（JSON）",
 "管理者データ入出力","ルールプリセット＆イベントプリセット","AIセリフ追加","演出テストボタン","レート＆ランク","2vs2タグ戦（味方AIつき）",
-"サドンデス","ミラールール","辞書スキャン","言葉デッキ（カードで答える）","図鑑統計","挑戦状コード（目標スコア）","ペットパッシブスキル",
+"サドンデス","ミラールール","辞書スキャン","言葉デッキ（ヒント時のみ候補表示）","図鑑統計","挑戦状コード（目標スコア）","ペットパッシブスキル",
 "セーブJSON保存","AIログ（管理者）","リアルタイム状態バッジ","最後の言葉スティッキー表示","履歴フィルター","拡張アイテムショップ"
 );
 $("startBtn").onclick=function(){startGame();};
@@ -2223,11 +2270,11 @@ const IDEAS=[
 ["物語と冒険",["言葉の王国マップ","語頭ごとの村","橋を言葉で直す","長い言葉で川を渡る","食べ物で仲間を増やす","る龍ボス","ぷ魔王ボス","宝の鍵となるお題","分かれ道の選択","仲間の特殊能力","章ごとのエンディング","裏ステージ","迷子の文字を集める","村が発展する","物語に自分の言葉が登場","週替わりダンジョン"]],
 ["共有と記念",["結果カード画像","最長チェーン表示","名勝負の保存","対戦の早送り再生","同じ開始条件の挑戦コード","友達の記録コードを比較","今日の盤面の結果共有","言葉だけのリレー手紙","一番面白い言葉を選ぶ","月間まとめ","1年の言葉ランキング","つながりを星座にする","使った言葉で表彰状","共有前に名前を隠す","自作お題の配布コード","記念日のアルバム"]],
 ["ミニゲーム",["語頭早当て","虫食い言葉","文字並べ替え","絵文字連想","仲間はずれ探し","言葉の神経衰弱","しりとりカード並べ","落ちる文字キャッチ","漢字読み3連戦","回文づくり","3ヒント当て","順番が崩れた鎖を直す","制限内の文字で言葉作り","同じ語頭を10秒で連発","消えた言葉当て","AIの次の言葉を予想"]],
-["安心と公平",["不適切語フィルター","読み判定への異議記録","認められる言葉の例を表示","ルールの事前表示","長時間プレイの休憩案内","通知は初期OFF","ガチャの確率表示","コインは課金なし","連続記録のお休み券","時間制限なし設定","子ども向け辞書","名前は本名不要と表示","データ消去ボタン","消去前の確認","共有ランキングの得点はサーバーで検証","秘密の鍵やPINを公開HTMLに頼らない"]]
+["安心と公平",["不適切語フィルター","読み判定への異議記録","認められる言葉の例を表示","ルールの事前表示","長時間プレイの休憩案内","通知は初期OFF","ガチャの確率表示","コインは課金なし","連続記録のお休み券","時間制限なし設定","子ども向け辞書","名前は本名不要と表示","データ消去ボタン","消去前の確認","共有ランキングの得点サーバー検証（移行準備中）","Supabase Auth本人確認（移行準備中）"]]
 ];
 function ideaStatus(catIdx,i){
   if(catIdx===1)return (i===0||i===6||i===7)?["🌐","部屋コードでオンライン対戦できるよ（対戦タブの一番上）"]:["🏠","未実装／合言葉・同じ端末で代替"];
-  if(catIdx===19&&i===14)return["☁️","Supabaseで全国ランキングを共有してるよ🏆"];
+  if(catIdx===19&&(i===14||i===15))return["⏳","移行準備中（未完了）"];
   if(catIdx===15&&(i===11||i===12))return["🏠","端末・ブラウザの機能で代替"];
   return["✅","実装済み"];
 }
@@ -2939,7 +2986,7 @@ render=function(){
  if(wi&&!wi._yBound){wi._yBound=true;wi.addEventListener("input",()=>{
    const raw=wi.value.trim();const r=toReading(raw);
    const dup=G&&G.chain.some(c=>c.word===r.kana);
-   const live=$("yLive");if(live)live.textContent=raw?("読み："+(r.kana||"？")+(r.kana.endsWith("ん")?" ⚠️「ん」で終わるよ":"")+(dup?" ⚠️もう使った言葉だよ":"")+(r.kana.length>=2&&!isRealWord(r.kana)?" ❌存在しない言葉だよ":G&&r.kana&&norm([...r.kana][0]||"",G.loose)===norm(G.required,G.loose)?" ✅頭文字OK":"")):"";
+   const live=$("yLive");const latin=latinInputMessage(raw);if(live)live.textContent=latin?("⚠️ "+latin):raw?("読み："+(r.kana||"？")+(r.kana.endsWith("ん")?" ⚠️「ん」で終わるよ":"")+(dup?" ⚠️もう使った言葉だよ":"")+(r.kana.length>=2&&!isRealWord(r.kana)?" ❌辞書にない言葉だよ":G&&r.kana&&norm([...r.kana][0]||"",G.loose)===norm(G.required,G.loose)?" ✅頭文字OK":"")):"";
    const wi2=$("wordInput");if(wi2&&!wi2.value.trim())update320Dynamic();
  });}
  fixDeck320();
@@ -3461,6 +3508,7 @@ wi.addEventListener("input",()=>{if(!composing)updatePreview();});
 function updatePreview(){
   const raw=wi.value.trim();
   if(!raw||!G||G.over){preview.textContent=G&&!G.over?"「"+G.required+"」から始まる言葉だよ（漢字OK）":"";return;}
+  const latin=latinInputMessage(raw);if(latin){preview.textContent="⚠️ "+latin;return;}
   const r=toReading(raw);
   if(r.unknown){preview.textContent="⚠️「"+r.unknown+"」の読みが未登録だよ。そのまま「言う！」を押すと読みを登録できるよ";return;}
   const w=r.kana;if(!w){preview.textContent="";return;}
@@ -3473,6 +3521,8 @@ let pendingKanjiRaw="";
 document.addEventListener("submit",e=>{
   if(e.target.id!=="wordForm")return;
   const raw=wi.value.trim();if(!raw)return;
+  const latin=latinInputMessage(raw);
+  if(latin){e.preventDefault();e.stopPropagation();setMessage(latin);preview.textContent="⚠️ "+latin;return;}
   const r=toReading(raw);
   if(r.unknown){
     e.preventDefault();e.stopPropagation();
@@ -3901,7 +3951,7 @@ tutorial.innerHTML='<div class="inner"><div style="font-size:52px">🐾</div><h2
  '<p class="small">魔改造ルールやミニゲームは「ラボ」「あそび場」タブにあるよ。まずは1戦どうぞ！</p>'+
  '<button type="button" class="big" id="tutorialClose">わかった！遊ぶ</button></div>';
 document.body.appendChild(tutorial);
-if(!W.tutorialDone)tutorial.style.display="flex";
+/* 初回は登録・説明なしですぐ1戦できるよう、チュートリアルは自動表示しない */
 $("tutorialClose").onclick=()=>{W.tutorialDone=true;saveW();tutorial.style.display="none";};
 
 /* ---- ヘッダーすぐ対戦 ---- */
@@ -4408,7 +4458,7 @@ card.className="card";card.id="onlineCard";
 card.setAttribute("aria-label","オンライン対戦");
 card.innerHTML=
  '<h2>🌐 オンライン対戦（ログインなし）</h2>'+
- '<p class="small">部屋を作って<b>部屋コード</b>を友達に送るだけ。友達はコードを入れて入室！ライフ5・1手30秒・濁点ゆるめ・<b>存在しない言葉はエラー</b>だよ。</p>'+
+ '<p class="small">予備の接続だよ。ライフ5・1手30秒・アイテムなし。</p>'+
  '<div class="row"><input type="text" id="onName" class="flex1" aria-label="名前" placeholder="名前（任意・例：ことろう）" maxlength="12" autocomplete="off">'+
  '<button type="button" class="chip on" id="onCreate">🏠 部屋を作る</button></div>'+
  '<div class="row" style="margin-top:8px"><input type="text" id="onCode" class="flex1" aria-label="部屋コード" placeholder="部屋コード（例：ABC234）" maxlength="12" autocomplete="off" autocapitalize="characters" enterkeyhint="go">'+
@@ -4576,6 +4626,7 @@ function hostApplyWord(player,rawInput){
   if(state.turn!==player){sendErrorTo(player,"相手の番だよ。ちょっと待ってね💭");return;}
   const raw=String(rawInput||"").trim();
   if(!raw){sendErrorTo(player,"言葉を入れてね（漢字でもOK！例：猫）");return;}
+  const latin=latinInputMessage(raw);if(latin){sendErrorTo(player,latin);return;}
   const r=toReading(raw);
   if(r.unknown){sendErrorTo(player,"「"+r.unknown+"」の読み方が分からなかった…ひらがなで入れてみてね");return;}
   const word=r.kana;
@@ -4842,7 +4893,7 @@ try{
 const SB_URL="https://rgjczblsytxxosmjkfdz.supabase.co";
 const SB_KEY="sb_publishable_-PwPo3tJQvozVpCJsc_zKA_UcVxJfzi";
 const SB_SAVE_KEYS=["shiritori-public-v1","shiritori-ext-v1","shiritori-320-v1","shiritori-gemini-v1","shiritori-world-v1"];
-const LS_ID="shiritori-sb-player-id",LS_NAME="shiritori-sb-name",LS_SYNC="shiritori-sb-last-sync",LS_DIRTY="shiritori-sb-dirty",LS_DEVICE="shiritori-device-id-v1";
+const LS_ID="shiritori-sb-player-id",LS_NAME="shiritori-sb-name",LS_SYNC="shiritori-sb-last-sync",LS_DIRTY="shiritori-sb-dirty",LS_DEVICE="shiritori-device-id-v1",LS_PUBLIC="shiritori-public-id-v1";
 const $sb=id=>document.getElementById(id);
 function sbEsc(s){return String(s==null?"":s).replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function sbFmt(n){return fmt(n);}
@@ -4872,7 +4923,16 @@ function sbName(){
   if(!n&&on&&on.value.trim())n=on.value.trim().slice(0,12);
   return n||"プレイヤー";
 }
-function sbIsAccount(){return sbPlayerId().indexOf("acct_")===0;}
+function sbIsAccount(){const id=sbPlayerId();return id.indexOf("acct_")===0||id.indexOf("acct2_")===0;}
+/* ランキング・部屋で使う表示用ID。保存用のアカウントIDとは分ける（Auth移行の準備）。 */
+function sbPublicId(){
+  let id=null;try{id=localStorage.getItem(LS_PUBLIC);}catch(e){}
+  if(!id||!/^pub_[A-Za-z0-9_-]{12,}$/.test(id)){
+    id="pub_"+((window.crypto&&crypto.randomUUID)?crypto.randomUUID().replace(/-/g,""):Date.now().toString(36)+Math.random().toString(36).slice(2,16));
+    try{localStorage.setItem(LS_PUBLIC,id);}catch(e){}
+  }
+  return id;
+}
 /* デバイスID：端末ごとに1つ発行してこの端末だけに保存（同期データには入れないので、別端末では別のIDになる） */
 function sbDeviceId(){
   let id=null;try{id=localStorage.getItem(LS_DEVICE);}catch(e){}
@@ -4894,6 +4954,7 @@ function sbRefreshIdentity(){
   const cardLine=$sb("sbIdentityLine");
   if(cardLine)cardLine.innerHTML="🆔 デバイスID：<b>"+sbEsc(dev)+"</b>　👤 名前：<b>"+sbEsc(name||"未設定")+"</b>"+(acct?"（アカウント同期中☁️）":"（まだアカウント未設定だよ）");
   const cardBtn=$sb("sbSetupBtn");if(cardBtn)cardBtn.style.display=acct?"none":"";
+  const pubLine=$sb("sbPublicLine");if(pubLine)pubLine.textContent="🏷️ 表示用ID："+sbPublicId()+"（ランキング・部屋ではこちらだけ使うよ）";
   const setupDev=$sb("setupDeviceId");if(setupDev)setupDev.textContent=dev;
   if(name){
     const on=$sb("onName");if(on&&!on.value)on.value=name;
@@ -4905,15 +4966,15 @@ function sbRefreshIdentity(){
 const card=document.createElement("section");
 card.className="card";card.id="sbCard";card.setAttribute("aria-label","クラウド同期とランキング");
 card.innerHTML=
- '<h2>☁️ クラウド同期＆全国ランキング</h2>'+
- '<p class="small">コイン・アイテム・記録は<b>Supabaseに自動で保存</b>されるよ（非公開版みたいに！）。名前＋パスワードでアカウントを作ると、別の端末でも同じデータで遊べるよ。</p>'+
+ '<h2>⚙️ 設定・アカウント・ランキング</h2>'+
+ '<p class="small">登録は任意だよ。名前を決めると、別の端末でも続きが遊べるよ。パスワードは、ほかで使っているものを入れないでね。</p>'+
  '<p id="sbIdentityLine" style="font-weight:900;margin:8px 0"></p>'+
  '<div class="row" style="margin-bottom:8px"><button type="button" class="chip on" id="sbSetupBtn">👤 名前とパスワードを決める</button></div>'+
  '<p id="sbStatus" role="status" aria-live="polite" style="font-weight:900;margin:8px 0"></p>'+
  '<div class="row"><input type="text" id="sbAcctName" class="flex1" aria-label="アカウント名" placeholder="名前（例：ことろう）" maxlength="12" autocomplete="off">'+
- '<input type="password" id="sbAcctPass" class="flex1" aria-label="パスワード" placeholder="パスワード（4文字以上）" maxlength="32" autocomplete="off">'+
+ '<input type="password" id="sbAcctPass" class="flex1" aria-label="パスワード" placeholder="パスワード（新規は8文字以上）" maxlength="64" autocomplete="off">'+
  '<button type="button" class="chip on" id="sbAcctBtn">🔑 アカウントで同期</button></div>'+
- '<p class="small">初めての名前＋パスワードなら今のデータをそのアカウントに保存、登録済みならそのデータを読み込むよ。パスワードを忘れると戻せないからメモしてね（本名は不要だよ）。</p>'+
+ '<p class="small">新規は8文字以上。忘れると戻せないからメモしてね（本名は不要）。</p><p class="small" id="sbPublicLine"></p><div class="row"><button type="button" class="chip" id="sbRotatePublicBtn">🏷️ 表示用IDを作り直す</button></div>'+
  '<div class="row"><button type="button" class="chip" id="sbSyncBtn">☁️ 今すぐ同期</button>'+
  '<button type="button" class="chip" id="sbRankBtn">🏆 ランキング更新</button></div>'+
  '<p style="font-weight:900;margin:12px 0 4px">🏆 全国ランキング（スコア順・上位20）</p>'+
@@ -4925,6 +4986,8 @@ if(mainEl){
   else mainEl.appendChild(card);
 }
 function sbSetStatus(t){const el=$sb("sbStatus");if(el)el.textContent=t;}
+const sbRotateBtn=$sb("sbRotatePublicBtn");
+if(sbRotateBtn)sbRotateBtn.onclick=()=>{try{localStorage.removeItem(LS_PUBLIC);}catch(e){}sbRefreshIdentity();sbSetStatus("🏷️ 表示用IDを作り直したよ");};
 /* ---------- デバイスIDバー（画面の上に常時表示） ---------- */
 const deviceBar=document.createElement("div");
 deviceBar.id="deviceBar";deviceBar.setAttribute("aria-label","デバイスIDと名前");
@@ -4945,17 +5008,17 @@ setupModal.id="setupModal";setupModal.setAttribute("role","dialog");setupModal.s
 const sbHasExistingData=(typeof P!=="undefined"&&(P.games>0||P.coins>0||P.xp>0))||!!localStorage.getItem(LS_SYNC);
 setupModal.innerHTML='<div class="inner"><div style="font-size:46px">🐾</div>'+
  '<h2 id="setupTitle">'+(sbHasExistingData?"名前とパスワードを決めてね":"はじめまして！名前とパスワードを決めてね")+'</h2>'+
- '<p style="line-height:1.7;font-weight:700;margin:6px 0">決めた<b>名前＋パスワード</b>が君のアカウントになるよ。別の端末でも同じ組み合わせで続きが遊べるよ☁️</p>'+
- '<p class="small" style="margin:4px 0">'+(sbHasExistingData?"今までのコインや記録は、そのまま引き継がれるよ🎁 ":"")+'初めての組み合わせなら今のデータをそのアカウントに保存、すでに作った組み合わせならそのアカウントのデータを読み込むよ。本名は不要だよ。パスワードを忘れると戻せないからメモしてね。</p>'+
+ '<p style="line-height:1.7;font-weight:700;margin:6px 0">名前を決めると、別の端末でも続きが遊べるよ☁️</p>'+
+ '<p class="small" style="margin:4px 0">'+(sbHasExistingData?"今の記録はそのまま引き継がれるよ🎁 ":"")+'新規は8文字以上。ほかで使っているパスワードは入れないでね。本名は不要だよ。</p>'+
  '<p style="font-weight:900;margin:8px 0 0">🆔 この端末のデバイスID：<span class="devId" id="setupDeviceId" style="font-family:ui-monospace,Menlo,Consolas,monospace;color:#db2777"></span></p>'+
  '<form id="setupForm">'+
  '<label for="setupName">👤 名前（12文字まで）</label>'+
  '<input type="text" id="setupName" placeholder="名前（例：ことろう）" maxlength="12" autocomplete="username" enterkeyhint="next">'+
- '<label for="setupPass">🔑 パスワード（4文字以上）</label>'+
- '<div class="row"><input type="password" id="setupPass" class="flex1" placeholder="パスワード（4文字以上）" maxlength="32" autocomplete="new-password" enterkeyhint="next">'+
+ '<label for="setupPass">🔑 パスワード（新規は8文字以上）</label>'+
+ '<div class="row"><input type="password" id="setupPass" class="flex1" placeholder="パスワード（新規は8文字以上）" maxlength="64" autocomplete="new-password" enterkeyhint="next">'+
  '<button type="button" class="chip" id="setupShowPass" aria-pressed="false">👁 表示</button></div>'+
  '<label for="setupPass2">🔑 パスワード（もう一度）</label>'+
- '<input type="password" id="setupPass2" placeholder="同じパスワードをもう一度" maxlength="32" autocomplete="new-password" enterkeyhint="go">'+
+ '<input type="password" id="setupPass2" placeholder="同じパスワードをもう一度" maxlength="64" autocomplete="new-password" enterkeyhint="go">'+
  '<p id="setupMsg" role="status" aria-live="polite"></p>'+
  '<button type="submit" class="big" id="setupSubmit" style="margin-top:4px">この名前とパスワードで始める！</button>'+
  '</form>'+
@@ -4971,7 +5034,7 @@ function sbShowSetup(){
   if(nameEl)nameEl.focus();
 }
 function sbHideSetup(){setupModal.style.display="none";}
-function sbMaybeShowSetup(){if(!sbIsAccount())sbShowSetup();}
+function sbMaybeShowSetup(){/* 初回は登録なしですぐ遊べる。登録案内は勝利後だけ出す。 */}
 $sb("deviceBarSetup").onclick=sbShowSetup;
 const sbSetupBtnEl=$sb("sbSetupBtn");if(sbSetupBtnEl)sbSetupBtnEl.onclick=sbShowSetup;
 $sb("setupSkip").onclick=()=>{sbHideSetup();sbSetStatus("👤 名前とパスワードは画面の上の「名前を決める」からいつでも決められるよ");};
@@ -4989,7 +5052,7 @@ $sb("setupForm").onsubmit=async e=>{
   const pass=$sb("setupPass").value,pass2=$sb("setupPass2").value;
   const msg=$sb("setupMsg"),btn=$sb("setupSubmit");
   if(!name){msg.textContent="⚠️ 名前を入れてね";$sb("setupName").focus();return;}
-  if(pass.length<4){msg.textContent="⚠️ パスワードは4文字以上にしてね";$sb("setupPass").focus();return;}
+  if(pass.length<4){msg.textContent="⚠️ パスワードを入れてね（新規は8文字以上）";$sb("setupPass").focus();return;}
   if(pass!==pass2){msg.textContent="⚠️ パスワードが2回とも同じじゃないよ。確認してね";$sb("setupPass2").focus();$sb("setupPass2").select();return;}
   btn.disabled=true;btn.textContent="🔑 アカウントを確認してるよ…";msg.textContent="";
   try{
@@ -5009,7 +5072,7 @@ $sb("setupForm").onsubmit=async e=>{
       :"🎉 おかえり、"+name+"！同期済みだよ");
     sbLoadRanking();
   }catch(err){
-    msg.textContent="⚠️ アカウントを確認できなかったよ（通信を確認して、もう一度試してね）。「あとで決める」で先に遊ぶこともできるよ";
+    msg.textContent=err&&err.message==="short-new-password"?"⚠️ 新しいアカウントは8文字以上のパスワードにしてね（ほかで使っているものは使わないでね）":"⚠️ アカウントを確認できなかったよ（通信を確認して、もう一度試してね）。「あとで決める」で先に遊ぶこともできるよ";
   }finally{
     btn.disabled=false;btn.textContent="この名前とパスワードで始める！";
   }
@@ -5125,7 +5188,7 @@ async function sbInitialSync(){
     sbSetStatus("⚠️ クラウドにつながらなかったよ。端末のデータで遊べるよ（あとで自動で同期するよ）。");
   }
 }
-async function sbHashId(name,pass){
+async function sbLegacyHashId(name,pass){
   const text="shiritori-acct:"+name.trim().toLowerCase()+":"+pass;
   try{
     if(window.crypto&&crypto.subtle){
@@ -5137,18 +5200,42 @@ async function sbHashId(name,pass){
   for(let i=0;i<text.length;i++){h1=Math.imul(h1^text.charCodeAt(i),16777619);h2=Math.imul(h2+text.charCodeAt(i),31);}
   return "acct_"+(h1>>>0).toString(16)+(h2>>>0).toString(16);
 }
+/* 新方式：PBKDF2で推測を遅くする。既存アカウントはログイン時に自動移行する。
+   本当の本人確認はSupabase Auth＋RLSが必要で、表示用ID分離はその移行準備。 */
+async function sbHashId(name,pass){
+  const normalized=name.trim().toLowerCase();
+  try{
+    if(window.crypto&&crypto.subtle){
+      const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveBits"]);
+      const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode("shiritori-acct-v2:"+normalized),iterations:210000,hash:"SHA-256"},key,160);
+      return "acct2_"+Array.from(new Uint8Array(bits)).map(b=>b.toString(16).padStart(2,"0")).join("");
+    }
+  }catch(e){}
+  return sbLegacyHashId(name,pass);
+}
 /* 名前＋パスワードのアカウント：登録済みなら読み込み、初めてなら今のデータを引き継いで保存（非公開版と同じ仕様） */
 async function sbLoginOrCreate(name,pass){
   const id=await sbHashId(name,pass);
-  const row=await sbFetchProfile(id);
+  let row=await sbFetchProfile(id);
+  let migrated=false;
+  if(!row){
+    const legacyId=await sbLegacyHashId(name,pass);
+    if(legacyId!==id){
+      row=await sbFetchProfile(legacyId);
+      if(row)migrated=true;
+    }
+  }
+  if(!row&&pass.length<8)throw new Error("short-new-password");
   try{localStorage.setItem(LS_ID,id);localStorage.setItem(LS_NAME,name);}catch(e){}
   const on=$sb("onName");if(on)on.value=name;
   const an=$sb("sbAcctName");if(an)an.value=name;
   sbRefreshIdentity();
   if(row){
     const changed=sbApplyRemote(row);
+    let pushOk=true;
+    if(migrated)pushOk=await sbPush(false);
     sbRefreshIdentity();
-    return {created:false,changed:changed,pushOk:true};
+    return {created:false,changed:changed,pushOk:pushOk,migrated:migrated};
   }
   try{localStorage.removeItem(LS_SYNC);}catch(e){}
   let ok=false;
@@ -5160,7 +5247,7 @@ $sb("sbAcctBtn").onclick=async()=>{
   const name=$sb("sbAcctName").value.trim().slice(0,12);
   const pass=$sb("sbAcctPass").value;
   if(!name){sbSetStatus("⚠️ 名前を入れてね");return;}
-  if(pass.length<4){sbSetStatus("⚠️ パスワードは4文字以上にしてね");return;}
+  if(pass.length<4){sbSetStatus("⚠️ パスワードを入れてね（新規は8文字以上）");return;}
   sbSetStatus("🔑 アカウントを確認してるよ…");
   try{
     const res=await sbLoginOrCreate(name,pass);
@@ -5173,7 +5260,7 @@ $sb("sbAcctBtn").onclick=async()=>{
     $sb("sbAcctPass").value="";
     sbLoadRanking();
   }catch(e){
-    sbSetStatus("⚠️ アカウント同期ができなかったよ（通信を確認して、もう一度試してね）");
+    sbSetStatus(e&&e.message==="short-new-password"?"⚠️ 新しいアカウントは8文字以上のパスワードにしてね":"⚠️ アカウント同期ができなかったよ（通信を確認して、もう一度試してね）");
   }
 };
 $sb("sbSyncBtn").onclick=async()=>{
@@ -5192,7 +5279,7 @@ $sb("sbSyncBtn").onclick=async()=>{
 
 /* ---------- 全国ランキング ---------- */
 async function sbInsertRecord(score,chain,result){
-  const body={player_id:sbPlayerId(),name:sbName(),score:BMAX(0,BI(score)).toString(),chain:BMAX(0,BI(chain)).toString(),result:["win","lose","end"].includes(result)?result:"end"};
+  const body={player_id:sbPublicId(),name:sbName(),score:BMAX(0,BI(score)).toString(),chain:BMAX(0,BI(chain)).toString(),result:["win","lose","end"].includes(result)?result:"end"};
   try{
     await sbFetch("shiritori_records",{method:"POST",headers:{"Prefer":"return=minimal"},body:body});
   }catch(e){
@@ -5235,8 +5322,8 @@ const onCard=$sb("onlineCard");
 const sbOn=document.createElement("div");
 sbOn.style.cssText="margin-top:14px;border-top:2px dashed #cbd5e1;padding-top:12px";
 sbOn.innerHTML=
- '<p style="font-weight:900;margin:0 0 4px">☁️ Supabaseオンライン対戦（おすすめ・確実につながるよ）</p>'+
- '<p class="small" style="margin:0 0 8px">上の名前を使って、部屋コードで友達と対戦！ライフ5・1手30秒・濁点ゆるめ・<b>存在しない言葉はエラー</b>（ライフは減らないよ）。勝つとコインももらえて、結果は全国ランキングに入るよ🏆</p>'+
+ '<p style="font-weight:900;margin:0 0 4px">🌐 部屋コードで対戦</p>'+
+ '<p class="small" style="margin:0 0 8px">部屋コードを友達に送るだけ。ライフ5・1手30秒・アイテムなし。</p>'+
  '<div class="row"><button type="button" class="chip on" id="sbOnCreate">☁️ 部屋を作る</button>'+
  '<input type="text" id="sbOnCode" class="flex1" aria-label="Supabase部屋コード" placeholder="部屋コード（例：ABC234）" maxlength="12" autocomplete="off" autocapitalize="characters" enterkeyhint="go">'+
  '<button type="button" class="chip" id="sbOnJoin">🚪 コードで入る</button></div>'+
@@ -5385,6 +5472,7 @@ function sbHostApplyWord(player,rawInput){
   if(st.turn!==player){err("相手の番だよ。ちょっと待ってね💭");return;}
   const raw=String(rawInput||"").trim();
   if(!raw){err("言葉を入れてね（漢字でもOK！例：猫）");return;}
+  const latin=latinInputMessage(raw);if(latin){err(latin);return;}
   const r=toReading(raw);
   if(r.unknown){err("「"+r.unknown+"」の読み方が分からなかった…ひらがなで入れてみてね");return;}
   const word=r.kana;
@@ -5475,7 +5563,7 @@ $sb("sbOnCreate").onclick=async()=>{
       exists=!!(row&&row.state&&row.state.phase!=="closed"&&(Date.now()-Date.parse(row.updated_at||0))<1000*60*60*6);
     }
     sbRole="host";sbRoomCode=code;sbRecordedMatch="";
-    const st={phase:"waiting",names:{host:sbMyOnlineName("ホスト"),guest:"ゲスト"},ids:{host:sbPlayerId(),guest:""},seq:0,
+    const st={phase:"waiting",names:{host:sbMyOnlineName("ホスト"),guest:"ゲスト"},ids:{host:sbPublicId(),guest:""},seq:0,
       chain:[],required:"",turn:"guest",lives:{host:5,guest:5},score:{host:0,guest:0},combo:{host:0,guest:0},
       timerSecs:30,deadline:0,winner:null,message:"友達の入室を待ってるよ…"};
     await sbWriteRoom(st);
@@ -5502,7 +5590,7 @@ $sb("sbOnJoin").onclick=async()=>{
       sbOnCleanup(true);return;
     }
     const st=row.state;
-    const me=sbPlayerId();
+    const me=sbPublicId();
     if(st.phase==="waiting"||(st.ids&&st.ids.guest===me)||(st.ids&&st.ids.host===me)){
       sbRole=(st.ids&&st.ids.host===me&&st.phase!=="waiting")?"host":"guest";
       sbRoomCode=code;sbRecordedMatch="";
@@ -5648,7 +5736,7 @@ function sbOnRender(tickOnly){
 
 /* ---------- 起動 ---------- */
 try{
-  FEATURES.push("🆔 デバイスID表示（DEV-XXXXXX・端末ごとに発行）","👤 初回に名前＋パスワード設定（Supabase同期アカウント）","☁️ Supabaseクラウド同期（名前＋パスワードで別端末でも続き）","🏆 全国ランキング（Supabase）","☁️ Supabaseオンライン対戦（部屋コード・サーバー経由）");
+  FEATURES.push("🆔 デバイスID表示（DEV-XXXXXX・端末ごとに発行）","👤 登録なしですぐ1戦・勝った後に名前設定を案内","☁️ Supabaseクラウド同期（名前＋パスワードで別端末でも続き）","🏆 全国ランキング（Supabase）","☁️ Supabaseオンライン対戦（部屋コード・サーバー経由）");
   const featEl=document.getElementById("featList");
   if(featEl)featEl.innerHTML=FEATURES.map(f=>"<li>"+sbEsc(f)+"</li>").join("");
 }catch(e){}
@@ -5656,5 +5744,292 @@ Promise.race([sbInitialSync(),new Promise(r=>setTimeout(r,3500))]).then(()=>{if(
 sbLoadRanking();
 })();
 </script>
+<script>
+(function(){
+"use strict";
+/* ===== 審査反映パック：辞書・候補・画面整理・お題・図鑑・安全 ===== */
+const REVIEW_WORDS={
+"どうぶつ":"あいあい あかとんぼ あかね あかはら あかみみがめ あかむし あおさぎ あおじ あおばと あかえい あかえび あかがい あかぐま あかざる あかしじみ あかじ あかげざる あかねずみ あきあかね あさり あなご あめんぼ あゆ いしがめ いそぎんちゃく いなご いわし うぐい うつぼ うみうし うみがめ うみへび えぞしか おおさんしょううお おきあみ おこじょ おながどり かささぎ かじき かもしか かわうそ かわはぎ かんむりづる きじ きじばと きんかちょう くちなわ くまげら くまのみ くもざる けら こがねむし こくちょう こじか こだぬき こばんざめ ごまふあざらし さぎ さけ ささがに さば さんしょううお しじみ しちめんちょう しらさぎ しらす しろいるか しろふくろう せいうち せきせいいんこ たいりくおおかみ たか たつのおとしご たにし ちどり ちんぱんじー つきのわぐま つぐみ つばめ てながざる とき とびうお とびねずみ とらねこ にほんざる にほんしか にほんりす ぬーとりあ のらねこ はしびろこう はち はむすたー はやぶさ ばんどいるか ひばり ひめうずら ほっきょくぎつね まんとひひ みずすまし みそさざい みつばち もず ももんが やまね ゆきひょう らま りかおん るりかけす わらびー きょうりゅう てぃらのさうるす とりけらとぷす すてごさうるす ぶらきおさうるす ぷてらのどん いぐあのどん あんきろさうるす べろきらぷとる ぱらさうろろふす まいあさうら ぱきけふぁろさうるす こんぷそぐなとぅす あーけおぷてりくす",
+"たべもの":"あおさ あかみそ あげだしどうふ あげぱん あさづけ あじのひらき あたりめ あつあげ あなごどん あぶらあげ あまぐり あまざけ あらびきそーせーじ あんかけ あんこうなべ いかめし いしやきいも いちごじゃむ いちごみるく いとこんにゃく いなりずし いもけんぴ いももち いわしつみれ うぐいすもち うこん うしにく うずらたまご うなぎどん うめしゅ えびかつ えびてん えびまよ おいなりさん おかき おかゆ おこわ おさしみ おしるこ おちゃづけ おでん おはぎ おひたし おまんじゅう おりーぶ かいせんさらだ かいわれだいこん かきあげ かきふらい かくに かしわもち かずのこ かたくりこ かたやきそば かつおぶし かつどん かつれつ かにかま かにみそ かぼちゃぷりん かまぼこ かみなりこんにゃく からあげ からし からすみ かりんとう かれーらいす かれーぱん かんてん かんぴょう きくいも きくらげ きなこ きゃべつ ぎゅうにく くさもち くしあげ くしやき くずきり くだもの くっきー くりきんとん くりーむしちゅー くるみぱん くろまめ くろみつ こーひーぜりー こーんすーぷ こがしにんにく こくとう こしあん こしょう こなもの こなやき こねぎ こはだ こぶまき こまつな こむぎこ こめこ こめぬか こもちししゃも こんにゃくぜりー こんぶちゃ さいだー さくらえび さけかす ささかま ささみ さといも さとうきび さばみそ さばずし さふらん さらだ さらだちきん さるなし さんしょ さんま しおから しおこんぶ しおじゃけ しおだれ しおにぎり しおぱん しおらーめん しおれもん しぐれに しそ しそじゅーす しちみ しちみとうがらし しなちく しばづけ しふぉんけーき しゃけ しゃぶしゃぶ しゃーべっと じゃむ じゃむぱん しょうゆらーめん しょーとけーき しょくぱん しらあえ しらすどん しらたき しらたま しろあん しろみざかな しんまい すいーとぽてと すいとん すずき すたみなどん すてーき すとろべりー すなぎも すぶた すましじる すみびやき すもも すりごま すりみ するめ せいようなし せきはん せんまいづけ そーせーじ そばちゃ そばゆ そぼろ そぼろどん そらまめ たいらぎ たいわんらーめん たかな たかなづけ たきこみごはん たくあん たこわさ たちうお たちばな たつくり たぬきそば たぴおか たまごかけごはん たまごやき たまねぎ たまりじょうゆ たまごぼーろ たらこぱすた たらばがに たれ だいこんおろし だいず だいふく だし だししょうゆ だしまきたまご だっしふんにゅう ちーずけーき ちーずぱん ちーずふぉんでゅ ちからうどん ちくわぶ ちぢみ ちとせあめ ちゃーしゅー ちゃづけ ちゃわんむし ちゅうかりょうり ちゅうかそば ちゅうかどん ちゅーぺっと ちゅろす ちょうみりょう ちょこれーとけーき ちょこれーとぱふぇ ちりめんじゃこ ちりなべ ちんすこう つけめん つなまよ つなさらだ つぶあん つぶがい つぶましゅたーど つまみ つみれ つゆ つるむらさき てぃらみす てっかどん てっかまき てんかす てんさいとう てんしんどん てんちゃ とうがらし とうきび とうふはんばーぐ とうにゅう とうにゅうぷりん とうふどーなつ とうふなべ とうふやっこ とうもろこしちゃ ところてん としこしそば とちもち とちのみ とちおとめ とっくり とびこ とまとじゅーす とまとすーぷ とまとそーす とまとさらだ とまとぱすた とまとらーめん とまとりぞっと とらふぐ とりから とりごぼう とりささみ とりしおらーめん とりそぼろ とりてん とりなべ とりにく とりはむ とりむねにく とりももにく とりやき とりわさ とろ とろろ とろろいも とろろこんぶ とろろそば とろろどん とろろめし とんかつ とんかつそーす とんこつらーめん とんじる とんそく とんてき とんぺいやき どてに どてやき どぶろく どみぐらすそーす どらやき どりあ どりっぷこーひー どりんく どれっしんぐ なーん",
+"ばしょ":"あいすらんど あいづ あかさか あさひかわ あじあ あたみ あだち あつぎ あづまや あづまばし あふりか あべの あまがさき あまくさ あまみ あめよこ あらかわ いいづか いいたて いけぶくろ いしがきじま いず いずおおしま いずはんとう いずみ いずみさの いずみし いずみちゅうおう いずみのおか さかなや にくや やおや はなや ほんや くつや ふくや とけいや めがねや かばんや おもちゃや ぶんぼうぐや でんきや くるまや じてんしゃや ぱんや けーきや あめや ちゃや さかや すしや らーめんや うどんや そばや てんぷらや とんかつや やきとりや やきにくや おこのみやきや たこやきや たいやきや だんごや もちや せんべいや ようかんや まんじゅうや どらやきや かすてらや くっきーや ちょこれーとや あいすや ぷりんや ぜりーや じゅーすや こーひーや こうちゃや りょくちゃや むぎちゃや ほうじちゃや まっちゃや わいんや びーるや さけや きょうしつ じむしつ かいぎしつ しょくどう たいいくかん としょしつ おんがくしつ りかしつ びじゅつしつ かていかしつ ぎじゅつしつ ぱそこんしつ ほけんしつ こうちょうしつ しょくいんしつ そうだんしつ めんせつしつ しけんしつ れんしゅうしつ きゅうけいしつ こういしつ だついしつ しゃわーしつ せんめんしょ ふろば だいどころ いま しんしつ こどもべや わしつ ようしつ げんかん ろうか かいだん べらんだ くるまこ ものおき おしいれ くろーぜっと うぉーくいんくろーぜっと すいぞくかん どうぶつえん しょくぶつえん ゆうえんち すいえいぷーる たいいくかんじょう きゅうじょう りくじょうきょうぎじょう さっかーじょう てにすこーと ごるふじょう すきーじょう すけーとりんく ぼうりんぐじょう びりやーどじょう だーつじょう しょうぎどうじょう いごどうじょう まーじゃんじょう ぱちんこてん げーむせんたー えいがかん げきじょう おんがくほーる びじゅつかん はくぶつかん かがくかん てんもんたい ぷらねたりうむ すいぞくかんじょう",
+"のりもの":"あくせる ぶれーき はんどる しーと どあ まど らんぷ みらー わいぱー ほーん たいや ほいーる えんじん もーたー ばってりー ふゅーえるたんく ねんりょうたんく すぴーどめーたー たこめーたー ねんりょうけい すいおんけい ゆあつけい でんあつけい きゅうきゅうしゃ しょうぼうしゃ ぱとかー ごみしゅうしゅうしゃ ゆうびんしゃ たくはいびんしゃ れいとうしゃ れいぞうしゃ たんくろーりー こんくりーとみきさーしゃ くれーんしゃ しょうべるかー ぶるどーざー ゆんぼ だんぷかー とらっく ばす たくしー れんたかー かーしぇあ じてんしゃ でんどうじてんしゃ ばいく すくーたー もぺっど きっくぼーど すけーとぼーど ろーらーすけーと いんらいんすけーと いちりんしゃ さんりんしゃ よんりんしゃ りあかー べびーかー しるばーかー くるまいす でんどうくるまいす でんしゃ ちかてつ しんかんせん とっきゅう きゅうこう かいそく ふつうれっしゃ かもつれっしゃ きかんしゃ じょうききかんしゃ でんききかんしゃ でぃーぜるきかんしゃ もーのれーる ろーぷうぇい けーぶるかー りふと ごんどら すきーりふと ひこうき へりこぷたー ぐらいだー ききゅう ひこうせん どろーん ろけっと うちゅうせん うちゅうすてーしょん じんこうえいせい ふね よっと ぼーと かぬー かやっく いかだ せんすいかん ぎょせん ゆうらんせん ふぇりー たんかー こんてなせん",
+"しぜん":"あじさい あさがお あざみ あし あしび あすなろ あせび あだん あおき あおぎり あおじそ あおたけ あおな あおのり あおば あかぎ あかじそ あかばな あかまつ あかもみじ あきざくら あきのきりんそう あきのたむらそう あきののげし あきのははこぐさ あきのふき あきのむらさき いちょう いぬふぐり いね いばら いぶき いら いらくさ いろはもみじ いわうちわ いわかがみ いわぎく いわたばこ いわつつじ いわなし いわひば いわふき いわぶき いわもみじ いわやなぎ いわゆき いわらん いわりんどう あられ あらし あんうん いかずち いなずま いなびかり いわお うず うずしお うずまき えだ おか おがわ かいがん かいきょう かいこう かいすい かいすいよく かいそう かいそうるい かいてい かいていかざん かいていさんみゃく かいていへいげん かいていぼんち かいていこく かいていどうくつ かいていいせき かいていしげん かいていゆでん かいていがすでん かいていこうしょう かいていせいぶつ かいていどうぶつ かいていしょくぶつ かいていさんご かいていさんごしょう かいていさんごりーふ",
+"もの":"かめら すまほ あぷり あかうんと あいこん あくせす あっぷでーと あっぷろーど あんごう あんぜんせい いんたーねっと いんすとーる うぇぶさいと うぃるす えらー えんじん おんらいん おふらいん きーぼーど きゃっしゅ くらうど くりっく こーど こぴー こめんと さーばー さいと さぶすく じどうほぞん すくりーん すくしょ すたんぷ すとりーみんぐ せきゅりてぃ せってい せんさー そうしん たいぴんぐ たっぷ たぶ たぶれっと ちゃっと つーる でーた でばいす でんげん どうが どらいぶ どらっぐ ねっと ねっとわーく のーとぱそこん はーどでぃすく ぱすわーど ぱそこん ぱっち ばぐ ばっくあっぷ ばってりー びでお びでおつうわ ふぁいる ふぉるだ ふぉんと ぶらうざ ぶるーとぅーす ぷりんたー ぷろぐらむ へっどほん へっどせっと ほーむぺーじ ぼたん まうす まいく めーる めもり もにたー ゆーざー らっぷとっぷ りんく るーたー れこーど ろぐいん ろぐあうと わいふぁい わいやれす あいどる あかぺら あこーすてぃっくぎたー あにめ あにめーしょん あらんじ あるばむ いらすと いんとろ うたごえ えいぞう えかき えのぐ えんげき えんそう おーけすとら おどり おぺら おんぷ かいが かし かしゅ かたがみ かんとく がっき がっしょう がよう きゃんばす きょく ぎたー ぎたーりすと ぎゃらりー くれよん げき げきじょう げいじゅつ げいじゅつか げいにん こーらす こんさーと さくきょく さくしゃ さくひん さっきょくか さっか さんか ざっし し しゃしんか しゅざい しょうせつ しょうせつか しんぶんしゃ すいさいが すけっち すてーじ せいゆう せん そうさく たいしょうごと たいぽぐらふぃ たくと たんばりん だんす だんさー ちょうこく ちょうこくか つくりて てーぷ てんらんかい でざいん でざいなー でっさん どらま どらむ どらまー どらむす なまほうそう にほんが にんぎょうげき ねんど はーもにか はいく はいゆう はくぶつかん はっぴょうかい はなうた はんが ばいおりん ばいおりにすと ばれえ ばんど ぴあにすと ぴあの ぴあのきょうしつ ふぃるむ ふぇす ふぇすてぃばる ふぉーくそんぐ ふるーと ぶたい ぶんがく ぶんがくしゃ ぶんか ぶんかさい ぷろでゅーさー へんしゅう へんしゅうしゃ べーす ぺん ぺんき ほうそう ほうそうきょく ほうそうしゃ ぼーかりすと ぽっぷす ぽすたー まんがか まんざい みゅーじかる みゅーじしゃん むかしばなし めいが めいきょく めいさく めいし めいしょ めいじん めいせい めいぼ めいめい めいよ めいれい めいろう めいわく あかるさ くらさ あたたかさ すずしさ さむさ あつさ むしあつさ あまさ からさ しょっぱさ すっぱさ にがさ しぶさ こさ うすさ ながさ みじかさ たかさ ひくさ おおきさ ちいささ ひろさ せまさ ふかさ あささ おもさ かるさ つよさ よわさ かたさ やわらかさ あらさ なめらかさ あたらしさ ふるさ あわただしさ いそがしさ いたさ かゆさ ねむさ だるさ つかれ やすらぎ おちつき わくわく どきどき そわそわ いらいら もやもや すっきり さっぱり しっとり さらさら ざらざら つるつる すべすべ ふわふわ もちもち かりかり さくさく ぱりぱり じゅーしー くりーみー すぱいしー ふるーてぃー",
+"スポーツ":"あいすほっけー あいすスケート あいすだんす あいすしょー あいすりんく さっかー やきゅう ばすけっとぼーる ばれーぼーる てにす たっきゅう ばどみんとん ごるふ すきー すのーぼーど すけーと すけーとぼーど ろーらーすけーと いんらいんすけーと すいえい すいきゅう りくじょう りくじょうきょうぎ まるそん えきでん とらいあすろん じてんしゃきょうぎ ぼーと かぬー かやっく せーりんぐ よっと さーふぃん うぃんどさーふぃん かいとさーふぃん すたんどあっぷぱどるぼーど だいびんぐ すきゅーばだいびんぐ しゅのーけりんぐ ふりーだいびんぐ とびこみ しんくろないずどすいみん あーてぃすてぃっくすいみん じゅうどう けんどう きゅうどう あいきどう からて すもう ぼくしんぐ れすりんぐ ふぇんしんぐ しゃげき あーちぇりー ばいあすろん くりけっと らぐびー あめりかんふっとぼーる ふぃーるどほっけー はんどぼーる びーちばれー びーちさっかー ふっとさる そふとぼーる てぃーぼーる きっくぼーる どっちぼーる おにごっこ かくれんぼ だるまさんがころんだ はないちもんめ かごめかごめ とおりゃんせ ずいずいずっころばし あんたがたどこさ おちゃらかほい じゃんけん あっちむいてほい しりとり なぞなぞ くいず すごろく かるた とらんぷ しょうぎ いご おせろ ちぇす まーじゃん ぱちんこ すろっと びんご るーれっと だーつ びりやーど ぼうりんぐ ぱたーごるふ みにごるふ ぐらうんどごるふ げーとぼーる くろっけー ぺたんく ぼっちゃ かーりんぐ ぼぶすれー りゅーじゅ すけるとん すきーじゃんぷ すきーあくろばっと すのーぼーどくろす すのーぼーどはーふぱいぷ すけーとぼーどぱーく びーえむえっくす まうんてんばいく ろーどばいく とらっくれーす けいりん おーとれーす ぼーとれーす けいば けいてい",
+"がっこう":"あいさつ こくご さんすう りか しゃかい えいご おんがく ずこう たいいく かていか ぎじゅつ どうとく そうごう がっきゅうかつどう くらぶかつどう ぶかつどう いいんかい せいとかい じどうかい ほけんいいん きゅうしょくいいん としょいいん ほうそういいん びかいいん たいいくいいん ぎょうじいいん ぶんかいいん せいかついいん あんぜんいいん かんきょういいん じょうほういいん れくりえーしょんいいん すぽーついいん おんがくいいん ずこういいん りかいいん しゃかいいいん えいごいいん こくごいいん さんすういいん かていかいいん ぎじゅついいん どうとくいいん そうごういいん がっきゅういいん くらぶいいん ぶかついいん せいとかいいいん じどうかいいいん きょうかしょ のーと えんぴつ けしごむ じょうぎ ぶんどき こんぱす さんかくじょうぎ ちょっかくさんかくじょうぎ にとうへんさんかくじょうぎ ふでばこ ふで すみ すずり はんし したじき"
+};
+let reviewAdded=0;
+for(const cat in REVIEW_WORDS){
+  for(const w of REVIEW_WORDS[cat].split(/\s+/).filter(Boolean)){
+    if(/^[ぁ-んー]+$/.test(w)&&w.length>=2&&!BASE_DICT.some(e=>e.word===w)){
+      BASE_DICT.push({word:w,category:cat,review:true});reviewAdded++;
+    }
+  }
+}
+const MEANINGS={
+"かめら":"写真や動画を撮る機械だよ","すまほ":"電話・写真・アプリが使える小さなコンピューターだよ","きょうりゅう":"大昔にいた大きな爬虫類の仲間だよ","てぃらのさうるす":"大きくて強い肉食恐竜だよ","とりけらとぷす":"角と大きなえりがある草食恐竜だよ","すてごさうるす":"背中の板が目立つ草食恐竜だよ","ぶらきおさうるす":"首がとても長い草食恐竜だよ","ぷてらのどん":"空を飛んだ翼竜だよ","ねこ":"気まぐれでかわいい身近な動物だよ","いぬ":"人と長く暮らしてきた動物だよ","りんご":"赤や緑の丸い果物だよ","さくら":"春に咲く日本の代表的な花だよ","でんしゃ":"線路の上を走る乗り物だよ","ひこうき":"空を飛ぶ乗り物だよ","ふね":"水の上を進む乗り物だよ","くるま":"道路を走る乗り物だよ","じてんしゃ":"ペダルをこいで進む乗り物だよ","がっこう":"勉強したり友達と過ごしたりする場所だよ","としょかん":"本を借りたり読んだりできる場所だよ","びょういん":"病気やけがを診てもらう場所だよ","こうえん":"遊んだり散歩したりできる場所だよ","うみ":"広くて塩水の水の世界だよ","やま":"高く盛り上がった土地だよ","かわ":"山から海へ流れる水の道だよ","そら":"頭の上に広がる空間だよ","ほし":"夜空で光って見える天体だよ","つき":"地球のまわりを回る天体だよ","たいよう":"地球を照らす恒星だよ","にじ":"雨上がりに空へ出る七色の弧だよ","ゆき":"空から降る氷の結晶だよ","あめ":"雲から落ちてくる水だよ","かぜ":"空気の流れだよ","くも":"空に浮かぶ水や氷の集まりだよ","はな":"植物が咲かせる色とりどりの部分だよ","き":"幹と枝と葉がある植物だよ","もり":"木がたくさん集まった場所だよ","しま":"水に囲まれた陸地だよ","はし":"川や谷を渡るための道だよ","みち":"人や車が通る場所だよ","えき":"電車に乗ったり降りたりする場所だよ","みせ":"物を買える場所だよ","いちば":"食べ物などが集まる市場だよ","ほん":"言葉や絵がまとめられたものだよ","まんが":"絵と言葉で進む物語だよ","えいが":"大きな画面で見る物語だよ","おんがく":"音を組み合わせた芸術だよ","うた":"声でメロディーを表すものだよ","しゃしん":"光で写し取った画像だよ","どうが":"動く映像だよ","げーむ":"ルールの中で遊ぶ仕組みだよ","あぷり":"スマホやパソコンで使う道具だよ","ぱそこん":"計算や文章や絵を扱う機械だよ","たぶれっと":"大きな画面を指で触って使う機械だよ","へっどほん":"耳に当てて音を聞く道具だよ","きーぼーど":"文字や数字を打つ道具だよ","まうす":"画面の矢印を動かす道具だよ","もにたー":"映像を表示する画面だよ","ぷりんたー":"紙に文字や絵を出す機械だよ","るーたー":"インターネットをつなぐ機械だよ","わいふぁい":"線なしでインターネットにつなぐ仕組みだよ","ぱすわーど":"本人確認のための秘密の言葉だよ","あかうんと":"サービスを使うための自分の登録だよ","めーる":"インターネットで送る手紙だよ","ちゃっと":"文字で会話する仕組みだよ","すたんぷ":"気持ちを絵で送るものだよ","こーど":"決まりや記号の並びだよ","でーた":"記録された情報だよ","ふぁいる":"パソコンの中の文書や写真のまとまりだよ","ふぉるだ":"ファイルを入れる箱だよ","あいこん":"小さな絵の目印だよ","ぼたん":"押すための部品だよ","がっき":"音を出す道具だよ","ぴあの":"鍵盤を押して音を出す楽器だよ","ぎたー":"弦をはじいて音を出す楽器だよ","ばいおりん":"弓で弦をこすって音を出す楽器だよ","ふるーと":"横に構えて吹く楽器だよ","たいこ":"たたいて音を出す楽器だよ","どらむ":"たたいてリズムを作る楽器だよ","らっぱ":"吹いて音を出す金管楽器だよ","こと":"日本の弦楽器だよ","しゃみせん":"三本の弦を弾く日本の楽器だよ","すし":"酢飯と具を合わせた料理だよ","らーめん":"麺とスープの料理だよ","うどん":"太い麺の料理だよ","そば":"そば粉で作る麺だよ","てんぷら":"衣をつけて揚げた料理だよ","とんかつ":"豚肉に衣をつけて揚げた料理だよ","からあげ":"下味をつけて揚げた料理だよ","ぎょうざ":"皮で具を包んで焼いた料理だよ","かれー":"香辛料の効いた煮込み料理だよ","はんばーぐ":"ひき肉を丸めて焼いた料理だよ","おにぎり":"ご飯を握った食べ物だよ","べんとう":"箱に入れた食事だよ","ぱん":"小麦粉を焼いた食べ物だよ","けーき":"甘い焼き菓子だよ","あいす":"冷たくて甘いお菓子だよ","ぷりん":"卵と牛乳で作る甘いお菓子だよ","ぜりー":"ぷるぷるした甘いお菓子だよ","くっきー":"小麦粉を焼いた小さなお菓子だよ","ちょこれーと":"カカオから作る甘いお菓子だよ","あめ":"甘い小さなお菓子だよ","だんご":"粉を丸めた食べ物だよ","もち":"米をついて作る食べ物だよ","せんべい":"米などを焼いたお菓子だよ","ようかん":"あんを固めた和菓子だよ","まんじゅう":"皮であんを包んだ和菓子だよ","どらやき":"皮であんをはさんだ和菓子だよ","かすてら":"卵と小麦粉の甘い焼き菓子だよ"
+};
+const $r=id=>document.getElementById(id);
+function reviewToast(html,ms){
+  let el=$r("reviewToast");
+  if(!el){el=document.createElement("div");el.id="reviewToast";el.className="reviewToast";el.setAttribute("role","status");el.setAttribute("aria-live","polite");document.body.appendChild(el);}
+  el.innerHTML=html;el.style.display="block";
+  clearTimeout(reviewToast._t);
+  if(ms!==0)reviewToast._t=setTimeout(()=>{el.style.display="none";},ms||3600);
+  return el;
+}
+function claimNum(key){return Number(P.claims[key]||0)||0;}
+function claimSet(key,val){P.claims[key]=val;save();}
+const today=todayKey();
+const dailyCats=["どうぶつ","たべもの","ばしょ","のりもの","しぜん","もの","スポーツ","がっこう"];
+const dailyRand=seedRand("review-daily-theme:"+today);
+const dailyTheme=dailyCats[Math.floor(dailyRand()*dailyCats.length)];
+const fiveKey="review:"+today+":five",themeKey="review:"+today+":theme";
+const fiveClaimKey="review:"+today+":fiveClaimed",themeClaimKey="review:"+today+":themeClaimed";
+
+/* --- 画面整理：設定・管理者・デバイスIDをラボへ、オンラインを1入口に --- */
+try{
+  const lab=$r("panel-lab"),shop=$r("panel-shop"),battleLeft=document.querySelector("#panel-battle .battleGrid > div");
+  const settingsCard=document.createElement("section");
+  settingsCard.className="card";settingsCard.id="reviewSettings";
+  settingsCard.innerHTML='<h2>⚙️ 設定</h2><p class="small">アカウント・デバイスID・管理者はここだよ。ふだんは開かなくてOK。</p><div id="reviewSettingsBody"></div>';
+  if(lab)lab.prepend(settingsCard);
+  const settingsBody=$r("reviewSettingsBody");
+  const deviceBar=$r("deviceBar");if(deviceBar&&settingsBody)settingsBody.appendChild(deviceBar);
+  const sbCard=$r("sbCard");if(sbCard&&lab)settingsCard.after(sbCard);
+  const adminBtn=$r("adminBtn");
+  if(adminBtn&&settingsBody){adminBtn.textContent="🔐 管理者";settingsBody.appendChild(adminBtn);}
+  const nameDet=document.createElement("details");nameDet.className="x-det";
+  nameDet.innerHTML='<summary>🏷️ 名前の候補（表示だけ・今の名前はそのまま）</summary><p class="small" style="line-height:1.9">ことばリレー／しりとりバトル！／ことのは列車／つなげて！ことろう／しりとり王国</p>';
+  if(settingsBody)settingsBody.appendChild(nameDet);
+  const reqDet=document.createElement("details");reqDet.className="x-det";reqDet.id="reviewRequests";
+  reqDet.innerHTML='<summary>📩 辞書への追加希望</summary><p class="small" id="reviewRequestList"></p><div class="row"><button type="button" class="chip" id="reviewRequestCopy">📋 追加希望をコピー</button><button type="button" class="chip" id="reviewRequestClear">消す</button></div>';
+  if(settingsBody)settingsBody.appendChild(reqDet);
+
+  const online=$r("onlineCard"),gameCard=$r("gameCard");
+  if(online&&gameCard)gameCard.after(online);
+  if(online){
+    const h=online.querySelector("h2");if(h)h.textContent="👥 友達とオンライン対戦";
+    const sbOn=[...online.children].find(el=>el.querySelector&&el.querySelector("#sbOnCreate"));
+    const fallback=document.createElement("details");fallback.className="x-det";fallback.id="peerFallback";
+    fallback.innerHTML='<summary>つながらないときの予備の部屋</summary>';
+    const keep=new Set([h,sbOn]);
+    [...online.children].forEach(el=>{if(!keep.has(el))fallback.appendChild(el);});
+    if(sbOn)online.appendChild(sbOn);
+    online.appendChild(fallback);
+    const nameInput=$r("onName");
+    if(nameInput&&sbOn)sbOn.prepend(nameInput);
+  }
+  const relay=$r("relayCard");
+  if(relay){
+    const det=document.createElement("details");det.className="card x-det";det.id="relayDetails";
+    det.innerHTML='<summary>🔗 合言葉コード対戦（奥の機能）</summary>';
+    [...relay.children].forEach(el=>{if(el.tagName!=="H2")det.appendChild(el);});
+    relay.replaceWith(det);
+  }
+  const dailyStrip=$r("dailyStrip");
+  if(dailyStrip){
+    const rankBtn=document.createElement("button");rankBtn.type="button";rankBtn.className="chip";rankBtn.textContent="🏆 ランキング";
+    rankBtn.onclick=()=>{const t=document.querySelector('[data-tab="lab"]');if(t)t.click();setTimeout(()=>{const c=$r("sbCard");if(c)c.scrollIntoView({block:"start"});},80);};
+    dailyStrip.appendChild(rankBtn);
+  }
+  const menu=$r("menuCard"),modeRow=$r("modeRow");
+  if(menu&&modeRow){
+    const row=document.createElement("div");row.className="row";row.style.marginBottom="10px";
+    row.innerHTML='<button type="button" class="chip" id="reviewFriendBtn">👥 友達と対戦</button><button type="button" class="chip" id="reviewDailyBtn">📅 今日のお題</button>';
+    menu.insertBefore(row,modeRow);
+    $r("reviewFriendBtn").onclick=()=>{const c=$r("onlineCard");if(c)c.scrollIntoView({block:"start"});};
+    $r("reviewDailyBtn").onclick=()=>{const c=$r("reviewDailyCard");if(c)c.scrollIntoView({block:"center"});};
+  }
+}catch(e){}
+
+/* --- 今日のお題・5文字ミッション --- */
+const dailyCard=document.createElement("section");
+dailyCard.className="card hidePlaying";dailyCard.id="reviewDailyCard";
+dailyCard.innerHTML='<h2>📅 今日のお題</h2><p style="font-weight:900" id="reviewDailyText"></p><div class="row" id="reviewDailyBtns"></div>';
+try{const ds=$r("dailyStrip");if(ds)ds.after(dailyCard);}catch(e){}
+function renderDailyReview(){
+  const five=Math.min(3,claimNum(fiveKey)),theme=Math.min(3,claimNum(themeKey));
+  const txt=$r("reviewDailyText"),btns=$r("reviewDailyBtns");if(!txt||!btns)return;
+  txt.textContent="今日は「"+dailyTheme+"」の言葉を3つ（"+theme+"/3）・5文字の言葉を3つ（"+five+"/3）言ってみよう。みんな同じお題だよ。";
+  btns.innerHTML=
+    '<button type="button" class="chip'+(theme>=3&&!P.claims[themeClaimKey]?" on":"")+'" id="reviewThemeClaim" '+((theme<3||P.claims[themeClaimKey])?"disabled":"")+'>'+(P.claims[themeClaimKey]?"✅ お題クリア済み":"🎁 お題ごほうび 🪙+80")+'</button>'+
+    '<button type="button" class="chip'+(five>=3&&!P.claims[fiveClaimKey]?" on":"")+'" id="reviewFiveClaim" '+((five<3||P.claims[fiveClaimKey])?"disabled":"")+'>'+(P.claims[fiveClaimKey]?"✅ 5文字クリア済み":"🎁 5文字ごほうび 🪙+80")+'</button>';
+  const tc=$r("reviewThemeClaim"),fc=$r("reviewFiveClaim");
+  if(tc)tc.onclick=()=>{if(claimNum(themeKey)>=3&&!P.claims[themeClaimKey]){P.claims[themeClaimKey]=1;P.coins=BADD(P.coins,80);save();reviewToast("📅 今日のお題クリア！🪙+80");renderDailyReview();render();}};
+  if(fc)fc.onclick=()=>{if(claimNum(fiveKey)>=3&&!P.claims[fiveClaimKey]){P.claims[fiveClaimKey]=1;P.coins=BADD(P.coins,80);save();reviewToast("🎯 5文字ミッションクリア！🪙+80");renderDailyReview();render();}};
+}
+renderDailyReview();
+
+/* --- 言葉メモ・追加希望 --- */
+const meaningEl=document.createElement("p");
+meaningEl.id="reviewMeaning";meaningEl.className="small";meaningEl.style.cssText="font-weight:800;margin:8px 0 0";
+const requestBtn=document.createElement("button");
+requestBtn.type="button";requestBtn.className="chip";requestBtn.id="reviewRequestBtn";requestBtn.style.cssText="display:none;margin-top:8px";
+try{
+  const anchor=$r("dakuGuide")||$r("candBox")||$r("wordForm");
+  if(anchor)anchor.after(meaningEl,requestBtn);
+}catch(e){}
+function requestWords(){return Object.keys(P.claims).filter(k=>k.indexOf("reviewRequest:")===0).map(k=>k.slice("reviewRequest:".length));}
+function renderRequests(){
+  const el=$r("reviewRequestList");if(!el)return;
+  const words=requestWords();
+  el.textContent=words.length?("メモした言葉："+words.join("・")+"（コピーして管理者に送ってね）"):"まだないよ。辞書にない言葉を入れたときにメモできるよ。";
+}
+renderRequests();
+const reqCopy=$r("reviewRequestCopy"),reqClear=$r("reviewRequestClear");
+if(reqCopy)reqCopy.onclick=async()=>{
+  const text="しりとり辞書への追加希望："+requestWords().join("、");
+  try{await navigator.clipboard.writeText(text);reviewToast("📋 追加希望をコピーしたよ");}catch(e){reviewToast(text,6000);}
+};
+if(reqClear)reqClear.onclick=()=>{requestWords().forEach(w=>delete P.claims["reviewRequest:"+w]);save();renderRequests();};
+requestBtn.onclick=async()=>{
+  const word=requestBtn.dataset.word;if(!word)return;
+  P.claims["reviewRequest:"+word]=today;save();renderRequests();
+  const text="しりとり辞書への追加希望：「"+word+"」";
+  try{await navigator.clipboard.writeText(text);}catch(e){}
+  reviewToast("📩「"+esc(word)+"」を追加希望にメモしたよ（コピー済み）");
+  requestBtn.style.display="none";
+};
+function meaningOf(word,cat){
+  if(MEANINGS[word])return "📚「"+word+"」："+MEANINGS[word];
+  const c=cat||((dict().find(e=>e.word===word)||{}).category||"");
+  const catText={"どうぶつ":"生き物の言葉だよ","たべもの":"食べ物の言葉だよ","ばしょ":"場所の言葉だよ","のりもの":"乗り物やその部品の言葉だよ","しぜん":"自然の言葉だよ","もの":"身の回りの物の言葉だよ","スポーツ":"運動の言葉だよ","がっこう":"学校の言葉だよ","ことば":"よく使う言葉だよ"}[c]||"辞書の言葉だよ";
+  return "📚「"+word+"」："+catText+"・"+word.length+"文字";
+}
+
+/* --- あいうえお図鑑表 --- */
+const atlas=document.createElement("section");
+atlas.className="card";atlas.id="reviewAtlas";
+atlas.innerHTML='<h2>🔤 あいうえお図鑑</h2><p class="small">集めた言葉の頭文字だよ。空いているマスも見えるよ。</p><div class="atlasGrid" id="reviewAtlasGrid"></div>';
+try{
+  const shop=$r("panel-shop"),extra=$r("shopExtra");
+  if(extra)extra.after(atlas);else if(shop)shop.appendChild(atlas);
+}catch(e){}
+let atlasSig="";
+function renderAtlas(){
+  const grid=$r("reviewAtlasGrid");if(!grid)return;
+  const sig=P.wordBook.length+"|"+P.wordBook.slice(-5).join(",");
+  if(sig===atlasSig)return;atlasSig=sig;
+  const rows=["あいうえお","かきくけこ","さしすせそ","たちつてと","なにぬねの","はひふへほ","まみむめも","やゆよ","らりるれろ","わをん"];
+  const byHead={};
+  P.wordBook.forEach(w=>{const h=norm([...w][0]||"",true);(byHead[h]=byHead[h]||[]).push(w);});
+  grid.innerHTML=rows.join("").split("").map(k=>{
+    const words=byHead[k]||[];
+    return '<div class="atlasCell'+(words.length?" got":"")+'">'+k+'<small>'+(words.length?words.length+"語<br>"+esc(words.slice(-3).join("・")):"まだ")+'</small></div>';
+  }).join("");
+}
+renderAtlas();
+
+/* --- 候補はヒント時だけ --- */
+let hintTurnKey="";
+function currentTurnKey(){return G&&!G.over?G.chain.length+":"+G.required+":"+G.mode:"";}
+function populateCandidates(){
+  const box=$r("candBox");if(!box||!G||G.over)return;
+  if(box.querySelector("[data-cand]"))return;
+  const used=new Set(G.chain.map(c=>c.word));
+  const cands=dict().filter(e=>norm([...e.word][0]||"",G.loose)===norm(G.required,G.loose)&&!used.has(e.word)&&!e.word.endsWith("ん")).slice(0,3);
+  box.innerHTML=cands.length?'<span class="small" style="font-weight:900">ヒント候補：</span>'+cands.map(e=>'<button type="button" class="chip candChip" data-cand="'+esc(e.word)+'">'+esc(e.word)+'</button>').join(""):"";
+  box.querySelectorAll("[data-cand]").forEach(b=>b.onclick=()=>{
+    const wi=$r("wordInput");wi.value=b.dataset.cand;wi.dispatchEvent(new Event("input",{bubbles:true}));wi.focus();
+  });
+}
+document.addEventListener("click",e=>{
+  const btn=e.target.closest?e.target.closest("button"):null;if(!btn||!G||G.over)return;
+  const isHint=btn.id==="hintBtn"||btn.dataset.xitem==="mushikui"||["emojiHint","lenHint","choiceHint"].includes(btn.dataset.yItem||"");
+  if(!isHint)return;
+  if(btn.id==="hintBtn"&&G.hints<=0)return;
+  hintTurnKey=currentTurnKey();
+  setTimeout(()=>{document.body.classList.add("hintCandidates");populateCandidates();},30);
+},true);
+
+/* --- 突然お題・長語演出・ミッション進行 --- */
+let seenGame=null,seenLen=0,playerCount=0,nextSuddenAt=4,suddenPending=false,suddenMission=null;
+function suddenCandidates(){
+  if(!G||G.over)return[];
+  const used=new Set(G.chain.map(c=>c.word));
+  return dict().filter(e=>norm([...e.word][0]||"",G.loose)===norm(G.required,G.loose)&&!used.has(e.word)&&!e.word.endsWith("ん"));
+}
+function makeSuddenMission(){
+  const pool=suddenCandidates();if(!pool.length)return null;
+  const options=[];
+  const cats=[...new Set(pool.map(e=>e.category).filter(Boolean))];
+  cats.forEach(c=>options.push({label:"「"+c+"」の言葉",test:(w,cat)=>cat===c}));
+  [3,4,5,6].forEach(n=>{if(pool.some(e=>e.word.length===n))options.push({label:"ぴったり"+n+"文字",test:w=>w.length===n});});
+  if(pool.some(e=>e.word.length>=6))options.push({label:"6文字以上の長〜い言葉",test:w=>w.length>=6});
+  if(pool.some(e=>[...e.word][0]===endKana(e.word)))options.push({label:"頭とお尻が同じ言葉",test:w=>[...w][0]===endKana(w)});
+  if(pool.some(e=>/[ゃゅょっ]/.test(e.word)))options.push({label:"小さい文字入り",test:w=>/[ゃゅょっ]/.test(w)});
+  if(pool.some(e=>e.word.includes("ー")))options.push({label:"伸ばし棒「ー」入り",test:w=>w.includes("ー")});
+  return options.length?options[Math.floor(Math.random()*options.length)]:null;
+}
+function processAccepted(word,cat){
+  playerCount++;
+  if(word.length===5)claimSet(fiveKey,claimNum(fiveKey)+1);
+  if(cat===dailyTheme)claimSet(themeKey,claimNum(themeKey)+1);
+  renderDailyReview();
+  let notes=[];
+  if(suddenMission){
+    if(suddenMission.test(word,cat)){P.coins=BADD(P.coins,50);save();notes.push("🎲 突然お題クリア！🪙+50");}
+    suddenMission=null;nextSuddenAt=playerCount+6;
+  }
+  if(word.length>=8)notes.push("🐍 超長〜い言葉「"+word+"」"+word.length+"文字！");
+  else if(word.length>=6)notes.push("✨ 長い言葉「"+word+"」"+word.length+"文字！");
+  if(notes.length)reviewToast(notes.map(esc).join("<br>"),4200);
+  if(playerCount>=nextSuddenAt&&G&&!G.over)suddenPending=true;
+}
+setInterval(()=>{
+  document.body.classList.toggle("hintCandidates",!!hintTurnKey&&hintTurnKey===currentTurnKey());
+  renderAtlas();
+  const wi=$r("wordInput");
+  if(wi&&G&&!G.over){
+    const raw=wi.value.trim();const r=toReading(raw);const word=r.kana||"";
+    const show=word.length>=2&&!latinInputMessage(raw)&&norm([...word][0]||"",G.loose)===norm(G.required,G.loose)&&!isRealWord(word);
+    requestBtn.style.display=show?"inline-block":"none";
+    if(show){requestBtn.dataset.word=word;requestBtn.textContent="📩「"+word+"」を追加希望にメモ";}
+  }else requestBtn.style.display="none";
+  if(!G)return;
+  if(seenGame!==G){seenGame=G;seenLen=G.chain.length;playerCount=0;nextSuddenAt=4;suddenPending=false;suddenMission=null;hintTurnKey="";}
+  if(G.chain.length>seenLen){
+    const fresh=G.chain.slice(seenLen);seenLen=G.chain.length;
+    fresh.forEach(c=>{
+      meaningEl.textContent=meaningOf(c.word,c.category);
+      if(["you","p1","p2"].includes(c.by)&&!c.word.endsWith("ん"))processAccepted(c.word,c.category||((dict().find(e=>e.word===c.word)||{}).category||""));
+    });
+  }
+  if(suddenPending&&!suddenMission&&!G.over&&!aiThinking){
+    suddenMission=makeSuddenMission();suddenPending=false;
+    if(suddenMission)reviewToast("🎲 突然お題！次は"+esc(suddenMission.label)+"で🪙+50（外れても罰なし）",5200);
+  }
+},350);
+
+/* --- 勝利後にだけ登録案内 --- */
+const _reviewFinish=finishGame;
+finishGame=function(result,msg){
+  const wasOver=!G||G.over;
+  const out=_reviewFinish(result,msg);
+  if(!wasOver&&result==="win"){
+    let acct=false,dismissed="";
+    try{const id=localStorage.getItem("shiritori-sb-player-id")||"";acct=id.indexOf("acct_")===0||id.indexOf("acct2_")===0;dismissed=P.claims["review:registerDismissed"]||"";}catch(e){}
+    if(!acct&&dismissed!==today){
+      setTimeout(()=>{
+        const el=reviewToast('🎉 勝ったね！名前を決めると、別の端末でも記録の続きが遊べるよ。<div class="row"><button type="button" class="chip on" id="reviewRegisterBtn">名前を決める</button><button type="button" class="chip" id="reviewRegisterLater">あとで</button></div>',0);
+        const rb=$r("reviewRegisterBtn"),lb=$r("reviewRegisterLater");
+        if(rb)rb.onclick=()=>{el.style.display="none";const b=$r("sbSetupBtn")||$r("deviceBarSetup");if(b)b.click();};
+        if(lb)lb.onclick=()=>{P.claims["review:registerDismissed"]=today;save();el.style.display="none";};
+      },2600);
+    }
+  }
+  return out;
+};
+try{
+  FEATURES.push("審査反映：辞書大幅追加（かめら・すまほ・きょうりゅう等）","候補はヒント時だけ表示","AI中級が粘り、上級は「ぬ・る」攻め","登録なしですぐ1戦・勝利後に登録案内","オンライン入口を1つに統合（合言葉はラボ）","突然お題・長語演出・5文字ミッション・今日のお題","言葉の意味メモ・辞書追加希望・あいうえお図鑑","表示用IDと保存用IDを分離");
+  const featEl=$r("featList");if(featEl)featEl.innerHTML=FEATURES.map(f=>"<li>"+esc(f)+"</li>").join("");
+}catch(e){}
+window.__reviewPack={dictAdded:reviewAdded,dailyTheme:dailyTheme,dictTotal:BASE_DICT.length};
+document.body.classList.add("reviewReady");
+render();renderDailyReview();renderAtlas();renderRequests();
+})();
+</script>
+
 </body>
 </html>
